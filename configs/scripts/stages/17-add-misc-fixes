@@ -213,6 +213,32 @@ if [ "${ENABLE_VIRTUALBOX_KVM_WORKAROUND:-0}" = "1" ]; then
 fi
 
 
+# -- Prevent future S0ix lockups.
+#    -- Disable iwlwifi power-saving transitions if the card drops after suspend.
+
+if [ "${DISABLE_IWLWIFI_POWER_SAVE:-0}" = "1" ]; then
+    if [ ! -f /etc/modprobe.d/iwlwifi.conf ]; then
+        touch /etc/modprobe.d/iwlwifi.conf
+    fi
+
+    if ! grep -q "^options iwlwifi power_save=0$" /etc/modprobe.d/iwlwifi.conf; then
+        if grep -q "^options iwlwifi " /etc/modprobe.d/iwlwifi.conf; then
+            sed -i "/^options iwlwifi /a options iwlwifi power_save=0" /etc/modprobe.d/iwlwifi.conf
+        else
+            printf '%s\n' 'options iwlwifi power_save=0' >> /etc/modprobe.d/iwlwifi.conf
+        fi
+    fi
+
+    if ! grep -q "^options iwlmvm power_scheme=1$" /etc/modprobe.d/iwlwifi.conf; then
+        if grep -q "^options iwlmvm " /etc/modprobe.d/iwlwifi.conf; then
+            sed -i "/^options iwlmvm /a options iwlmvm power_scheme=1" /etc/modprobe.d/iwlwifi.conf
+        else
+            printf '%s\n' 'options iwlmvm power_scheme=1' >> /etc/modprobe.d/iwlwifi.conf
+        fi
+    fi
+fi
+
+
 # -- Enforce sync only for specific filesystems, like vfat.
 
 sed -i '/^\[defaults\]/a\vfat_defaults=sync' /etc/udisks2/udisks2.conf
