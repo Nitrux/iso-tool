@@ -18,4 +18,8 @@ esac
 
 # -- Begin real processing below this line
 
-cp /etc/crypttab "${DESTDIR}/cryptroot/crypttab"
+# -- Preserve cryptsetup's generated entries and initramfs key paths.
+
+if [ ! -e "${DESTDIR}/cryptroot/crypttab" ]; then
+    cp /etc/crypttab "${DESTDIR}/cryptroot/crypttab"
+fi
