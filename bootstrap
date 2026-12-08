@@ -129,7 +129,7 @@ puts "ADDING NITRUX DESKTOP."
 11-install-desktop-session
 
 
-# -- Add Calamares.
+# -- Add Squiddy.
 
 puts "ADDING SQUIDDY INSTALLER."
 
