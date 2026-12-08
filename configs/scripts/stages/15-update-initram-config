@@ -13,7 +13,7 @@ source /configs/scripts/others/misc-funcs
 
 # -- Add or replace hook scripts for initramfs.
 
-cp -r /configs/files/initramfs_files/hooks/* /etc/initramfs-tools/hooks/
+cp -R /configs/files/initramfs_files/hooks/* /etc/initramfs-tools/hooks/
 
 chmod +x /etc/initramfs-tools/hooks/*
 
@@ -28,7 +28,7 @@ cp /etc/initramfs-tools/hooks/intel_microcode /usr/share/initramfs-tools/hooks/i
 
 # -- Add initramfs configuration.
 
-cp -r /configs/files/initramfs_files/conf.d/* /etc/initramfs-tools/conf.d/
+cp -R /configs/files/initramfs_files/conf.d/* /etc/initramfs-tools/conf.d/
 
 
 # -- Remove these lines from /usr/share/initramfs-tools/scripts/casper because they're irrelevant here and remove these scripts from casper as we don't use them.
