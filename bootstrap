@@ -131,9 +131,9 @@ puts "ADDING NITRUX DESKTOP."
 
 # -- Add Calamares.
 
-puts "ADDING CALAMARES INSTALLER."
+puts "ADDING SQUIDDY INSTALLER."
 
-12-install-calamares
+12-install-squiddy
 
 
 # -- Add OpenRC configuration.
