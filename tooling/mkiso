@@ -69,7 +69,7 @@ fi
 
 if [ -n "$themes" ]; then
     mkdir -p "$iso_dir/boot/grub/themes"
-    cp -r "$themes" "$iso_dir/boot/grub/themes"
+    cp -R "$themes" "$iso_dir/boot/grub/themes"
 fi
 
 
