@@ -31,8 +31,8 @@ source /configs/scripts/others/apt-funcs
 
 # -- Add APT configuration.
 
-cp -r /configs/files/apt_preferences/* /etc/apt/preferences.d/
-cp -r /configs/files/apt_conf/* /etc/apt/apt.conf.d/
+cp -R /configs/files/apt_preferences/* /etc/apt/preferences.d/
+cp -R /configs/files/apt_conf/* /etc/apt/apt.conf.d/
 
 
 # -- Create scripts directory in /tmp and move the stages scripts here.
