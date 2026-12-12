@@ -11,11 +11,6 @@ set -eu
 source /configs/scripts/others/misc-funcs
 
 
-# -- Remove these lines from /usr/share/initramfs-tools/scripts/casper because they're relevant in Ubuntu but not here.
-
-sed -i '/touch \/root\/var\/crash\/crash.init/d; /rm \/root\/var\/crash\/crash.init/d' /usr/share/initramfs-tools/scripts/casper
-
-
 # -- Check if the root account is disabled, if not, disable it by locking it.
 
 if [[ $(passwd -S root | awk '{print $2}') == "L" ]]; then

@@ -11,11 +11,6 @@ set -eu
 source /configs/scripts/others/misc-funcs
 
 
-# -- Add casper configuration.
-
-cat /configs/files/casper_files/casper.conf > /etc/casper.conf
-
-
 # -- Use our configuration for adduser because Debian's broken for some reason.
 
 cat /configs/files/other/adduser.conf > /etc/adduser.conf
