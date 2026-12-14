@@ -132,19 +132,18 @@ fi
 echo "$iso_flavor" > "$build_dir"/etc/iso-release
 
 
-# -- Create SquashFS of the root directory.
+# -- Create DwarFS of the root directory.
 
 ( while :; do sleep 300; printf ".\n"; done ) &
 
 mkdir -p "$iso_dir"/casper
 
-mksquashfs "$build_dir" "$iso_dir"/casper/filesystem.squashfs \
-    -comp zstd \
-    -Xcompression-level 18 \
-    -b 262144 \
-    -noappend \
-    -quiet \
-    -mem 4G
+mkdwarfs -i "$build_dir" -o "$iso_dir"/casper/filesystem.dwarfs \
+    --compression zstd:level=18 \
+    --block-size-bits 18 \
+    --memory-limit 4g \
+    --with-devices \
+    --with-specials
 
 
 # -- Generate the ISO image.
