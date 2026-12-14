@@ -139,8 +139,8 @@ echo "$iso_flavor" > "$build_dir"/etc/iso-release
 mkdir -p "$iso_dir"/casper
 
 mkdwarfs -i "$build_dir" -o "$iso_dir"/casper/filesystem.dwarfs \
-    --compression zstd:level=18 \
-    --block-size-bits 18 \
+    --compress-level 7 \
+    --block-size-bits 24 \
     --memory-limit 4g \
     --with-devices \
     --with-specials
