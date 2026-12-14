@@ -14,7 +14,7 @@ source /configs/scripts/others/apt-funcs
 # -- Add casper for the Live session.
 
 INSTALL_CASPER_PKGS=(
-    casper/duke
+    nx-casper
     dracut-install/duke
     eject/duke
     fdisk/duke
