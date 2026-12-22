@@ -384,3 +384,12 @@ GREETD_PAM="/etc/pam.d/greetd"
 if [ -f "$GREETD_PAM" ] && ! grep -Eq '^[[:space:]]*session[[:space:]].*pam_env[.]so[[:space:]].*envfile=/etc/default/locale([[:space:]]|$)' "$GREETD_PAM"; then
     sed -i '/^@include[[:space:]]\+common-session[[:space:]]*$/a session required pam_env.so readenv=1 envfile=/etc/default/locale' "$GREETD_PAM"
 fi
+
+
+# -- Remove Remote Viewer and Fcitx 5 application launchers.
+
+rm -f /usr/share/applications/remote-viewer.desktop \
+      /usr/share/applications/fcitx5-configtool.desktop \
+      /usr/share/applications/fcitx5-wayland-launcher.desktop \
+      /usr/share/applications/org.fcitx.fcitx5-qt6-gui-wrapper.desktop \
+      /usr/share/applications/org.fcitx.Fcitx5.desktop || true
