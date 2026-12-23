@@ -393,3 +393,11 @@ rm -f /usr/share/applications/remote-viewer.desktop \
       /usr/share/applications/fcitx5-wayland-launcher.desktop \
       /usr/share/applications/org.fcitx.fcitx5-qt6-gui-wrapper.desktop \
       /usr/share/applications/org.fcitx.Fcitx5.desktop || true
+
+
+# -- Keep Waydroid's desktop identity and check the environment before launch.
+
+for launcher in /usr/share/applications/[Ww]aydroid.desktop; do
+    [ -f "$launcher" ] || continue
+    sed -i '0,/^Exec=/s|^Exec=.*|Exec=/usr/bin/hcvl --waydroid|' "$launcher"
+done
