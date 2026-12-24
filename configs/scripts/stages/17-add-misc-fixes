@@ -108,7 +108,6 @@ mkdir -p /Applications
 
 
 # -- Configure Bluez for better security and connectivity.
-# -- Also, disable the god dammned Headset / Hands-Free HF role and Hands-Free Audio Gateway.
 
 MAIN_CONF="/etc/bluetooth/main.conf"
 INPUT_CONF="/etc/bluetooth/input.conf"
@@ -131,23 +130,6 @@ if [ -f "$MAIN_CONF" ]; then
         -e '/^# Disable Hands-Free Audio Gateway\./d' \
         -e '/^Disable=Gateway$/d' \
         "$MAIN_CONF"
-
-    awk '
-        /^\[General\]/ {
-            print
-            if (!inserted) {
-                print ""
-                print "# Disable Headset / Hands-Free HF role."
-                print "Disable=Headset"
-                print ""
-                print "# Disable Hands-Free Audio Gateway."
-                print "Disable=Gateway"
-                inserted = 1
-            }
-            next
-        }
-        { print }
-    ' "$MAIN_CONF" > "${MAIN_CONF}.tmp" && mv "${MAIN_CONF}.tmp" "$MAIN_CONF"
 fi
 
 if [ -f "$INPUT_CONF" ]; then
