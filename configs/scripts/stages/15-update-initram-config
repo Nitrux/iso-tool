@@ -41,6 +41,15 @@ cat /configs/files/initramfs_files/update-initramfs > /usr/sbin/update-initramfs
 printf '%s\n' exfat >> /etc/initramfs-tools/modules
 
 
+# -- Prefer the legacy RTL8852CU Bluetooth firmware before building the initramfs.
+# -- The v2 firmware (0x040d7225) caused A2DP dropouts on RTL8852CE hardware.
+
+RTL_BT_DIR=/usr/lib/firmware/rtl_bt
+if [ -s "$RTL_BT_DIR/rtl8852cu_fw.bin" ] && [ -f "$RTL_BT_DIR/rtl8852cu_fw_v2.bin" ]; then
+    mv -n "$RTL_BT_DIR/rtl8852cu_fw_v2.bin" "$RTL_BT_DIR/rtl8852cu_fw_v2.bin.disabled"
+fi
+
+
 # -- Always update initramfs after adding, removing or editing hooks or scripts.
 
 update-initramfs -c -k all
