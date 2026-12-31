@@ -74,7 +74,7 @@ INSTALL_OPENRC_CONFIG_PKGS=(
     openrc-config
 )
 
-install "${INSTALL_OPENRC_CONFIG_PKGS[@]}"
+install_allow_removals "${INSTALL_OPENRC_CONFIG_PKGS[@]}"
 
 
 # -- Add NVIDIA services.

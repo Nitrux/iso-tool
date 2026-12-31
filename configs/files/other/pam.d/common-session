@@ -25,4 +25,5 @@ session optional            pam_umask.so
 session required    pam_unix.so 
 session optional    pam_tmpdir.so 
 session optional    pam_elogind.so
+session optional    pam_exec.so type=open_session /usr/libexec/delegate-session-cgroup
 # end of pam-auth-update config
