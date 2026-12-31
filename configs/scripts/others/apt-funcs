@@ -48,7 +48,8 @@ download () { apt download "$@"; }
 fix_install () { apt -yy --fix-broken install "$@"; }
 fix_install_no_recommends () { apt -yy --fix-broken install --no-install-recommends "$@"; }
 hold () { apt-mark hold "$@"; }
-install () { apt -yy install --no-install-recommends "$@"; }
+install () { apt -yy install --no-install-recommends --no-remove "$@"; }
+install_allow_removals () { install -o APT::Get::Remove=true "$@"; }
 install_full () { apt -yy install "$@"; }
 install_downgrades () { apt -yy install --no-install-recommends --allow-downgrades "$@"; }
 install_downgrades_hold () { apt -yy install --no-install-recommends --allow-downgrades --allow-change-held-packages "$@"; }
